@@ -1,0 +1,190 @@
+{% extends 'climate_monitoring/base.html' %}
+{% load static %}
+
+{% block title %}Home - Smart Agriculture{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section bg-gradient-primary text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-seedling me-3"></i>Smart Agriculture
+                </h1>
+                <p class="lead mb-4">
+                    Automated Climate Monitoring System for Smart Agriculture. 
+                    Monitor temperature, humidity, soil moisture, and more in real-time 
+                    to make data-driven farming decisions.
+                </p>
+                {% if not user.is_authenticated %}
+                <div class="d-flex gap-3">
+                    <a href="{% url 'register' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                </div>
+                {% else %}
+                <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                </a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-cloud-sun-rain display-1 opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Latest Data Section -->
+{% if latest_data %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-thermometer-half me-2"></i>Latest Climate Data
+            </h2>
+        </div>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        <!-- Temperature Card -->
+        <div class="col-md-3">
+            <div class="card climate-card h-100">
+                <div class="card-body text-center">
+                    <div class="climate-icon temperature">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h5 class="card-title">Temperature</h5>
+                    <h2 class="climate-value">{{ latest_data.temperature }}°C</h2>
+                    <p class="card-text text-muted">{{ latest_data.timestamp|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Humidity Card -->
+        <div class="col-md-3">
+            <div class="card climate-card h-100">
+                <div class="card-body text-center">
+                    <div class="climate-icon humidity">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h5 class="card-title">Humidity</h5>
+                    <h2 class="climate-value">{{ latest_data.humidity }}%</h2>
+                    <p class="card-text text-muted">{{ latest_data.timestamp|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Soil Moisture Card -->
+        <div class="col-md-3">
+            <div class="card climate-card h-100">
+                <div class="card-body text-center">
+                    <div class="climate-icon soil">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h5 class="card-title">Soil Moisture</h5>
+                    <h2 class="climate-value">{{ latest_data.soil_moisture }}%</h2>
+                    <p class="card-text text-muted">{{ latest_data.timestamp|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Air Quality Card -->
+        <div class="col-md-3">
+            <div class="card climate-card h-100">
+                <div class="card-body text-center">
+                    <div class="climate-icon air">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h5 class="card-title">Air Quality</h5>
+                    <h2 class="climate-value">{{ latest_data.air_quality }}</h2>
+                    <p class="card-text text-muted">{{ latest_data.timestamp|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Features Section -->
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-5">
+                <i class="fas fa-cogs me-2"></i>System Features
+            </h2>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Real-time Monitoring</h4>
+                <p>Monitor climate parameters in real-time with live data updates and interactive charts.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h4>Smart Alerts</h4>
+                <p>Get instant notifications when climate conditions exceed safe thresholds for your crops.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h4>Historical Analysis</h4>
+                <p>Analyze historical data trends to make informed decisions about your farming practices.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Alerts Section -->
+{% if recent_alerts %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4">
+                <i class="fas fa-exclamation-triangle me-2"></i>Recent Alerts
+            </h3>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for alert in recent_alerts %}
+        <div class="col-md-6 mb-3">
+            <div class="alert alert-{% if alert.severity == 'critical' %}danger{% elif alert.severity == 'high' %}warning{% else %}info{% endif %}">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-{% if alert.alert_type == 'temperature' %}thermometer-half{% elif alert.alert_type == 'humidity' %}tint{% elif alert.alert_type == 'soil_moisture' %}seedling{% else %}wind{% endif %} me-3"></i>
+                    <div>
+                        <strong>{{ alert.get_alert_type_display }}</strong>
+                        <br>
+                        <small>{{ alert.message }}</small>
+                        <br>
+                        <small class="text-muted">{{ alert.created_at|date:"M d, Y H:i" }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
